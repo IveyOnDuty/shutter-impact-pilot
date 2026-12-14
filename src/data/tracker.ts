@@ -232,4 +232,22 @@ export const tracker: TrackerEntry[] = [
     nextStep: '-',
     summary: 'Builds Gavel Elections, a Shutter-powered private vote for Nouns DAO’s administrator election, designed so other DAOs can reuse the same framework.',
   },
+  {
+    applicant: 'Crezno',
+    round: '2',
+    objective: '-',
+    link: 'https://shutternetwork.discourse.group/t/round-2-retroactive-grant-crezno-making-shutter-pens-treasury-checkable-by-anyone/1078?u=seedgov',
+    amount: '$2,000',
+    submissionCheck: 'tbd',
+    nextStep: '-',
+  },
+  {
+    applicant: 'Tidelit',
+    round: '2',
+    objective: '-',
+    link: 'https://shutternetwork.discourse.group/t/round-2-retroactive-grant-shutter-py-the-first-python-implementation-of-shutter-encryption-and-the-shutter-api/1085?u=seedgov',
+    amount: '$500',
+    submissionCheck: 'tbd',
+    nextStep: '-',
+  },
 ]

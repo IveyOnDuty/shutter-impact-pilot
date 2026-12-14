@@ -17,12 +17,36 @@ function checkMark(value: boolean | 'tbd' | 'no') {
   return '—'
 }
 
-const trackerRows = [...tracker].sort((a, b) => checkRank(a.submissionCheck) - checkRank(b.submissionCheck))
-const objectives = [...new Set(tracker.map((row) => row.objective))].sort((a, b) => Number(a) - Number(b))
+const trackerRows = [...tracker].sort((a, b) => {
+  const byRound = Number(b.round) - Number(a.round)
+  if (byRound !== 0) return byRound
+  return checkRank(a.submissionCheck) - checkRank(b.submissionCheck)
+})
+const objectives = [...new Set(tracker.map((row) => row.objective))]
+  .filter((id) => {
+    const index = Number(id)
+    return Number.isInteger(index) && index >= 1
+  })
+  .sort((a, b) => Number(a) - Number(b))
+const rounds = [...new Set(tracker.map((row) => row.round))]
+  .filter((id) => id !== '1')
+  .sort((a, b) => Number(a) - Number(b))
 
 function objectiveTitle(id: string) {
-  const item = OBJECTIVES[Number(id) - 1]
-  return item ? item.title.replace(/^Objective \d+:\s*/, '') : id
+  const index = Number(id)
+  if (!Number.isInteger(index) || index < 1) return ''
+  const item = OBJECTIVES[index - 1]
+  return item ? item.title.replace(/^Objective \d+:\s*/, '') : ''
+}
+
+function roundTitle(id: string) {
+  if (id === '2') return 'Round 2 - Retroactive'
+  return `Round ${id}`
+}
+
+function roundListNumber(id: string) {
+  if (id === '2') return '8'
+  return id
 }
 
 function rowKey(row: TrackerEntry) {
@@ -49,12 +73,18 @@ function SummaryCard({ row }: { row: TrackerEntry }) {
 export function Tracker() {
   const location = useLocation()
   const [objective, setObjective] = useState<string | null>(null)
+  const [round, setRound] = useState<string | null>(null)
   const [objectiveOpen, setObjectiveOpen] = useState(false)
   const [selectedKey, setSelectedKey] = useState<string | null>(null)
   const objectiveMenu = useRef<HTMLDivElement>(null)
-  const visibleRows = objective ? trackerRows.filter((row) => row.objective === objective) : trackerRows
-  const passedRows = objective ? visibleRows.filter((row) => row.submissionCheck === true) : []
-  const selectedRow = !objective && selectedKey
+  const filtered = round !== null || objective !== null
+  const visibleRows = round
+    ? trackerRows.filter((row) => row.round === round)
+    : objective
+      ? trackerRows.filter((row) => row.objective === objective)
+      : trackerRows
+  const passedRows = filtered ? visibleRows.filter((row) => row.submissionCheck === true) : []
+  const selectedRow = !filtered && selectedKey
     ? trackerRows.find((row) => row.submissionCheck === true && rowKey(row) === selectedKey)
     : undefined
 
@@ -62,6 +92,7 @@ export function Tracker() {
     const stamp = (location.state as { allObjectives?: number } | null)?.allObjectives
     if (!stamp) return
     setObjective(null)
+    setRound(null)
     setSelectedKey(null)
     setObjectiveOpen(false)
   }, [location.state])
@@ -94,10 +125,15 @@ export function Tracker() {
               aria-expanded={objectiveOpen}
               onClick={() => setObjectiveOpen((open) => !open)}
             >
-              {objective ? (
+              {round ? (
+                <span className="flex min-w-0 items-baseline gap-2">
+                  <span className="shrink-0 font-semibold">{roundListNumber(round)}</span>
+                  <span className="truncate">{roundTitle(round)}</span>
+                </span>
+              ) : objective ? (
                 <span className="flex min-w-0 items-baseline gap-2">
                   <span className="shrink-0 font-semibold">{objective}</span>
-                  <span className="truncate">{objectiveTitle(objective)}</span>
+                  {objectiveTitle(objective) && <span className="truncate">{objectiveTitle(objective)}</span>}
                 </span>
               ) : (
                 <span className="font-semibold">All objectives</span>
@@ -113,20 +149,31 @@ export function Tracker() {
             <div className={`absolute left-0 right-0 z-20 mt-1.5 origin-top overflow-hidden rounded-xl border-2 border-moss-800 bg-moss-50 py-1 shadow-lg transition duration-200 ${objectiveOpen ? 'translate-y-0 scale-100 opacity-100' : 'pointer-events-none -translate-y-1 scale-95 opacity-0'}`}>
               <button
                 type="button"
-                className={`block w-full whitespace-nowrap px-4 py-2.5 text-left text-sm transition hover:bg-moss-200 ${objective === null ? 'bg-moss-500 font-medium text-moss-950' : 'text-moss-900'}`}
-                onClick={() => { setObjective(null); setSelectedKey(null); setObjectiveOpen(false) }}
+                className={`block w-full whitespace-nowrap px-4 py-2.5 text-left text-sm transition hover:bg-moss-200 ${!filtered ? 'bg-moss-500 font-medium text-moss-950' : 'text-moss-900'}`}
+                onClick={() => { setObjective(null); setRound(null); setSelectedKey(null); setObjectiveOpen(false) }}
               >
                 All objectives
               </button>
               {objectives.map((item) => (
                 <button
-                  key={item}
+                  key={`objective-${item}`}
                   type="button"
                   className={`flex w-full items-baseline gap-2 whitespace-nowrap px-4 py-2.5 text-left text-sm transition hover:bg-moss-200 ${objective === item ? 'bg-moss-500 font-medium text-moss-950' : 'text-moss-900'}`}
-                  onClick={() => { setObjective(item); setSelectedKey(null); setObjectiveOpen(false) }}
+                  onClick={() => { setObjective(item); setRound(null); setSelectedKey(null); setObjectiveOpen(false) }}
                 >
                   <span className="w-4 shrink-0 font-semibold">{item}</span>
-                  <span className="min-w-0 truncate">{objectiveTitle(item)}</span>
+                  {objectiveTitle(item) && <span className="min-w-0 truncate">{objectiveTitle(item)}</span>}
+                </button>
+              ))}
+              {rounds.map((item) => (
+                <button
+                  key={`round-${item}`}
+                  type="button"
+                  className={`flex w-full items-baseline gap-2 whitespace-nowrap px-4 py-2.5 text-left text-sm transition hover:bg-moss-200 ${round === item ? 'bg-moss-500 font-medium text-moss-950' : 'text-moss-900'}`}
+                  onClick={() => { setRound(item); setObjective(null); setSelectedKey(null); setObjectiveOpen(false) }}
+                >
+                  <span className="w-4 shrink-0 font-semibold">{roundListNumber(item)}</span>
+                  <span className="min-w-0 truncate">{roundTitle(item)}</span>
                 </button>
               ))}
             </div>
@@ -162,11 +209,11 @@ export function Tracker() {
               <tbody>
                 {visibleRows.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="px-5 py-10 text-center text-sm text-bone-400">No entries for this objective</td>
+                    <td colSpan={6} className="px-5 py-10 text-center text-sm text-bone-400">No entries for this {round ? 'round' : 'objective'}</td>
                   </tr>
                 )}
                 {visibleRows.map((row) => {
-                  const hoverable = objective === null && row.submissionCheck === true
+                  const hoverable = !filtered && row.submissionCheck === true
                   const lift = hoverable ? 'bg-white transition duration-150 group-hover:-translate-y-1' : ''
                   return (
                     <tr
@@ -206,7 +253,7 @@ export function Tracker() {
       </div>
 
       {passedRows.length > 0 && (
-        <div key={objective} className="summary-in space-y-4">
+        <div key={round ?? objective} className="summary-in space-y-4">
           {passedRows.map((row) => (
             <SummaryCard key={rowKey(row)} row={row} />
           ))}
