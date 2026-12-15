@@ -7,11 +7,11 @@ function usd(value: number | null) {
   return `$${value.toLocaleString('en-US')}`
 }
 
-const earmarked = 0
+const earmarked = 2500
 
 const MONEY: { label: string; value: number; note?: string }[] = [
   { label: 'Total pool', value: financials.totalPool },
-  { label: 'Round 1 pool', value: financials.round1Pool },
+  { label: 'Round 1 pool', value: financials.round1Pool, note: 'Unspent' },
   { label: 'Round 2 pool', value: financials.round2Pool },
   { label: 'Earmarked', value: earmarked, note: 'Passed submission check' },
 ]

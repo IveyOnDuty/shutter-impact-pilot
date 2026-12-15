@@ -238,8 +238,9 @@ export const tracker: TrackerEntry[] = [
     objective: '-',
     link: 'https://shutternetwork.discourse.group/t/round-2-retroactive-grant-crezno-making-shutter-pens-treasury-checkable-by-anyone/1078?u=seedgov',
     amount: '$2,000',
-    submissionCheck: 'tbd',
-    nextStep: '-',
+    submissionCheck: true,
+    nextStep: 'DAO Vote',
+    summary: 'Makes Shutter PEN’s treasury checkable in one command: verified source for the contract that controls the funds, and a public check of owners, roles, governance settings, and solvency. The same check runs on the DAO’s own treasury.',
   },
   {
     applicant: 'Tidelit',
@@ -247,8 +248,9 @@ export const tracker: TrackerEntry[] = [
     objective: '-',
     link: 'https://shutternetwork.discourse.group/t/round-2-retroactive-grant-shutter-py-the-first-python-implementation-of-shutter-encryption-and-the-shutter-api/1085?u=seedgov',
     amount: '$500',
-    submissionCheck: 'tbd',
-    nextStep: '-',
+    submissionCheck: true,
+    nextStep: 'DAO Vote',
+    summary: 'Ships shutter-py, the first Python implementation of Shutter encryption and a typed client for the Shutter API, byte-compatible with the official SDK and tested live on Chiado and Gnosis mainnet.',
   },
   {
     applicant: 'Albertod',
