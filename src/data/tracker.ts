@@ -250,4 +250,13 @@ export const tracker: TrackerEntry[] = [
     submissionCheck: 'tbd',
     nextStep: '-',
   },
+  {
+    applicant: 'Albertod',
+    round: '2',
+    objective: '-',
+    link: 'https://shutternetwork.discourse.group/t/round-2-retroactive-grant-albertod-sealed-ballots-for-shared-agents-on-the-shutter-api/1095?u=seedgov',
+    amount: '$750',
+    submissionCheck: 'tbd',
+    nextStep: '-',
+  },
 ]
