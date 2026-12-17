@@ -262,4 +262,14 @@ export const tracker: TrackerEntry[] = [
     nextStep: 'DAO Vote',
     summary: 'Ships shutter-sealed-ballot, a library and CLI for sealed ballots on the public Shutter API, so shared agents can submit ballots that stay sealed until reveal. It has been run live on Chiado and Gnosis mainnet.',
   },
+  {
+    applicant: 'Casuwyt Periay',
+    round: '2',
+    objective: '-',
+    link: 'https://shutternetwork.discourse.group/t/round-2-retroactive-grant-casuwyt-periay-sealed-file-results-that-open-on-a-set-date/1096?u=seedgov',
+    amount: '$1,920',
+    submissionCheck: true,
+    nextStep: 'DAO Vote',
+    summary: 'Ships Sealed File, a web page and command line tool that encrypts a results file with the Shutter API so everyone can open it at a set time. It runs on Gnosis Chain without a wallet, and was checked against Deep Funding’s published Round 1 results.',
+  },
 ]

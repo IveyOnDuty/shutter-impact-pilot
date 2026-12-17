@@ -1,6 +1,6 @@
 /**
  * Financials from the public tracker sheet.
- * Earmarked is the sum of tracker amounts that passed the submission check.
+ * Earmarked on the overview is the sum of Round 2 amounts that passed the submission check.
  */
 export const financials = {
   totalPool: 14000,

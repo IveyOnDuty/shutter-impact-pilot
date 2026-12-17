@@ -1,13 +1,20 @@
 import { financials } from '../data/financials'
 import { overview } from '../data/overview'
 import { timeline } from '../data/timeline'
+import { tracker } from '../data/tracker'
 
 function usd(value: number | null) {
   if (value === null) return 'Not set'
   return `$${value.toLocaleString('en-US')}`
 }
 
-const earmarked = 2500
+function amountValue(amount: string) {
+  return Number(amount.replace(/[^0-9.]/g, ''))
+}
+
+const earmarked = tracker
+  .filter((row) => row.round === '2' && row.submissionCheck === true)
+  .reduce((sum, row) => sum + amountValue(row.amount), 0)
 
 const MONEY: { label: string; value: number; note?: string }[] = [
   { label: 'Total pool', value: financials.totalPool },
