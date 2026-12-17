@@ -258,7 +258,8 @@ export const tracker: TrackerEntry[] = [
     objective: '-',
     link: 'https://shutternetwork.discourse.group/t/round-2-retroactive-grant-albertod-sealed-ballots-for-shared-agents-on-the-shutter-api/1095?u=seedgov',
     amount: '$750',
-    submissionCheck: 'tbd',
-    nextStep: '-',
+    submissionCheck: true,
+    nextStep: 'DAO Vote',
+    summary: 'Ships shutter-sealed-ballot, a library and CLI for sealed ballots on the public Shutter API, so shared agents can submit ballots that stay sealed until reveal. It has been run live on Chiado and Gnosis mainnet.',
   },
 ]
