@@ -313,6 +313,16 @@ export const tracker: TrackerEntry[] = [
     summary: 'Ships a sealed-ballot command-line tool on the Shutter API, so votes stay encrypted until a set time and anyone can then open them and check the tally. A Chiado demo with five synthetic voters refused the key before the reveal time, then released it, and the tally came out 3 yes and 2 no.',
   },
   {
+    applicant: 'Quiet Ledger',
+    round: '2',
+    objective: '-',
+    link: 'https://shutternetwork.discourse.group/t/round-2-retroactive-grant-quiet-ledger-shutterpulse-and-two-registrations-with-different-reveal-outcomes/1131?u=seedgov',
+    amount: '$1,600',
+    submissionCheck: true,
+    nextStep: 'DAO Vote',
+    summary: 'Builds ShutterPulse, a Chiado monitor for the Shutter API that records whether a decryption key has arrived, separately from encryption availability and local checks. Two 11 December registrations both confirmed on-chain: one never received a key, and the other released a key about 6 seconds after unlock and recovered the original message.',
+  },
+  {
     applicant: 'steady-auditor-93',
     round: '2',
     objective: '-',
