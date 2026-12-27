@@ -282,4 +282,14 @@ export const tracker: TrackerEntry[] = [
     nextStep: 'DAO Vote',
     summary: 'Uses Concorde to detect when a signed handoff between two work sessions has gone stale, so outreach waits until the live queue is checked again. The pilot ran on Route Cedar’s own operator, with signed exports a reviewer can verify.',
   },
+  {
+    applicant: '0xdanya',
+    round: '2',
+    objective: '-',
+    link: 'https://shutternetwork.discourse.group/t/round-2-retroactive-grant-any-wallet-kit-shutter-encryption-for-wallets-and-react-native-in-pure-typescript/1091?u=seedgov',
+    amount: '$1,500',
+    submissionCheck: true,
+    nextStep: 'DAO Vote',
+    summary: 'Ships a TypeScript Shutter package for wallets, including React Native, so an app can seal a message until a set time and check the keys on the device. Live runs on Gnosis and Chiado used the Shutter API, and three Gnosis transactions were decrypted and executed.',
+  },
 ]
