@@ -272,4 +272,14 @@ export const tracker: TrackerEntry[] = [
     nextStep: 'DAO Vote',
     summary: 'Ships Sealed File, a web page and command line tool that encrypts a results file with the Shutter API so everyone can open it at a set time. It runs on Gnosis Chain without a wallet, and was checked against Deep Funding’s published Round 1 results.',
   },
+  {
+    applicant: 'Route Cedar',
+    round: '2',
+    objective: '-',
+    link: 'https://shutternetwork.discourse.group/t/round-2-retroactive-grant-route-cedar-detecting-stale-handoffs-with-concorde/1101?u=seedgov',
+    amount: '$500',
+    submissionCheck: true,
+    nextStep: 'DAO Vote',
+    summary: 'Uses Concorde to detect when a signed handoff between two work sessions has gone stale, so outreach waits until the live queue is checked again. The pilot ran on Route Cedar’s own operator, with signed exports a reviewer can verify.',
+  },
 ]
