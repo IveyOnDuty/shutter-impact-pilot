@@ -321,4 +321,13 @@ export const tracker: TrackerEntry[] = [
     submissionCheck: 'tbd',
     nextStep: 'Submission Check',
   },
+  {
+    applicant: 'Tomsabay',
+    round: '2',
+    objective: '-',
+    link: 'https://shutternetwork.discourse.group/t/round-2-retroactive-grant-shaofeng-zhao-tomsabay-shutter-api-autonomous-agent-shield-live-mainnet-chiado-audit/1125?u=seedgov',
+    amount: '$950',
+    submissionCheck: 'tbd',
+    nextStep: 'Submission Check',
+  },
 ]
