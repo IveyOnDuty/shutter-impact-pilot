@@ -292,4 +292,14 @@ export const tracker: TrackerEntry[] = [
     nextStep: 'DAO Vote',
     summary: 'Ships a TypeScript Shutter package for wallets, including React Native, so an app can seal a message until a set time and check the keys on the device. Live runs on Gnosis and Chiado used the Shutter API, and three Gnosis transactions were decrypted and executed.',
   },
+  {
+    applicant: 'Delynith',
+    round: '2',
+    objective: '-',
+    link: 'https://shutternetwork.discourse.group/t/round-2-retroactive-grant-delynith-concorde-shared-gate-concorde-gateway-quota-isolation-and-scheduler-harness/1109?u=seedgov',
+    amount: '$500',
+    submissionCheck: true,
+    nextStep: 'DAO Vote',
+    summary: 'Ships concorde-shared-gate, a test harness for Concorde’s shared gateway covering login isolation, usage caps, scheduling, and restart recovery. All 7 checks passed on PostgreSQL, and the run found that the published package is missing the usage and quote pieces the harness needed.',
+  },
 ]
