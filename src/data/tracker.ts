@@ -302,4 +302,14 @@ export const tracker: TrackerEntry[] = [
     nextStep: 'DAO Vote',
     summary: 'Ships concorde-shared-gate, a test harness for Concorde’s shared gateway covering login isolation, usage caps, scheduling, and restart recovery. All 7 checks passed on PostgreSQL, and the run found that the published package is missing the usage and quote pieces the harness needed.',
   },
+  {
+    applicant: 'KiA ashkan',
+    round: '2',
+    objective: '-',
+    link: 'https://shutternetwork.discourse.group/t/round-2-retroactive-grant-kia-ashkan-shutter-api-sealed-ballot-pilot/1111?u=seedgov',
+    amount: '$850',
+    submissionCheck: true,
+    nextStep: 'DAO Vote',
+    summary: 'Ships a sealed-ballot command-line tool on the Shutter API, so votes stay encrypted until a set time and anyone can then open them and check the tally. A Chiado demo with five synthetic voters refused the key before the reveal time, then released it, and the tally came out 3 yes and 2 no.',
+  },
 ]
