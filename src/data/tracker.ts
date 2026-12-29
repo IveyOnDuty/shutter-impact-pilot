@@ -323,6 +323,16 @@ export const tracker: TrackerEntry[] = [
     summary: 'Builds ShutterPulse, a Chiado monitor for the Shutter API that records whether a decryption key has arrived, separately from encryption availability and local checks. Two 11 December registrations both confirmed on-chain: one never received a key, and the other released a key about 6 seconds after unlock and recovered the original message.',
   },
   {
+    applicant: 'Stevenhert',
+    round: '2',
+    objective: '-',
+    link: 'https://shutternetwork.discourse.group/t/round-2-retroactive-grant-readykeyper-a-keyper-readiness-check-plus-hardening-across-the-shutter-keyper-stack/1113?u=seedgov',
+    amount: '$2,500',
+    submissionCheck: true,
+    nextStep: 'DAO Vote',
+    summary: 'Builds readykeyper, a readiness check for Shutter private-voting keypers that catches cases where a keyper looks healthy but cannot help count a vote. The work also reported a suite fault in which a keyper kept its share, lost one credential file, and was dropped from the count; the maintainer later confirmed and fixed that fault.',
+  },
+  {
     applicant: 'steady-auditor-93',
     round: '2',
     objective: '-',
