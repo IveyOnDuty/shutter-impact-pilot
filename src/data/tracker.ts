@@ -359,4 +359,13 @@ export const tracker: TrackerEntry[] = [
     submissionCheck: 'tbd',
     nextStep: 'Submission Check',
   },
+  {
+    applicant: 'CritterCrumbs',
+    round: '2',
+    objective: '-',
+    link: 'https://shutternetwork.discourse.group/t/round-2-retroactive-grant-critter-crumbs-on-gnosis-and-base/1132?u=seedgov',
+    amount: '$3,000',
+    submissionCheck: 'tbd',
+    nextStep: 'Submission Check',
+  },
 ]
